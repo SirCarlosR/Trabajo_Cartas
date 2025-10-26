@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Tipo {
+  id     Int     @id @default(autoincrement())
+  Nombre String  @unique
+  cartas Carta[]
+}
+
+model Ciudad {
+  id     Int     @id @default(autoincrement())
+  Nombre String  @unique
+  cartas Carta[]
+}
+
+model Carta {
+  id        Int      @id @default(autoincrement())
+  nombre    String
+  nivel     Int
+  imageUrl  String?
+  tipoId    Int
+  ciudadId  Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ciudad    Ciudad   @relation(fields: [ciudadId], references: [id])
+  tipo      Tipo     @relation(fields: [tipoId], references: [id])
+}
